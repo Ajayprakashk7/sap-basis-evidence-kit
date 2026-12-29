@@ -52,7 +52,7 @@
     "build": "tsc -p tsconfig.json",
     "example": "npm run build && node dist/cli.js check examples/sample-exports --out examples --name sample-report --anonymise --fail-on never",
     "prepack": "npm run build",
-    "test": "npm run build && node --test \"test/*.test.mjs\""
+    "test": "npm run build && node --test test/"
   },
   "type": "module",
   "types": "./dist/index.d.ts",
