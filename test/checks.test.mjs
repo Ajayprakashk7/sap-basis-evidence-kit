@@ -112,3 +112,9 @@ test("findings sorted worst-first with transaction and rationale", () => {
   assert.ok(report.findings[0].rationale.length > 20);
   assert.equal(report.verdict, "FAIL");
 });
+
+test("certificate recovery keeps the original subject", () => {
+  const status = date => severityOf("certificates", [{name:"demo",validTo:date}])[0];
+  assert.equal(status("31.03.2027").fingerprint,status("06.01.2027").fingerprint);
+  assert.equal(severityOf("certificates",[])[0].severity, "unknown");
+});

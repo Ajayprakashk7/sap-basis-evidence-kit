@@ -139,12 +139,15 @@ const certificates: CheckFn = (input, { cfg, reference }) => {
         [`${r.name} subject=${r.subject || "?"} issuer=${r.issuer || "?"} validTo=${fmtDate(validTo)}`], 1,
         "Expired certificates break SSO, interfaces and HTTPS integrations without warning at runtime.",
         "STRUST > renew/replace the certificate in its PSE, distribute to partners, restart affected ICM/services if required.", r.name));
+    } else {
+      findings.push(base("certificates", "ok", `Certificate ${r.name} valid through ${fmtDate(validTo)}.`,
+        [`${r.name} validTo=${r.validTo}`], 1, "Expiry is beyond the alert window.",
+        "Keep the expiry watch in the daily check.", r.name));
     }
   }
-  if (findings.length === 0) {
-    findings.push(base("certificates", "ok", `All ${input.rows.length} certificate(s) valid beyond ${t.mediumDays} days.`,
-      input.rows.map((r) => `${r.name} validTo=${r.validTo}`), input.rows.length,
-      "Certificate runway beyond a quarter gives time for planned renewal.", "No action; keep the expiry watch in the daily check."));
+  if (!input.rows.length) {
+    findings.push(base("certificates", "unknown", "No certificate evidence.", [], 0,
+      "An empty export cannot verify expiry.", "Check STRUST and repeat the export."));
   }
   return findings;
 };
