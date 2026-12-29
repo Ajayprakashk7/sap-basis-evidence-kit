@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAP BASIS Evidence Report — SID-1</title>
+<style>
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:960px;margin:2rem auto;padding:0 1rem;color:#1a1a2e;background:#fafafa}
+h1{font-size:1.5rem}.verdict{font-size:1.25rem;font-weight:700;padding:.75rem 1rem;border-radius:.5rem;background:#e8eaf6}
+.tiles{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0}.tile{flex:1;min-width:110px;text-align:center;padding:.75rem;border-radius:.5rem;background:#fff;border:1px solid #ddd}
+.tile .n{font-size:1.75rem;font-weight:700}.tile.critical{border-top:4px solid #c62828}.tile.high{border-top:4px solid #ef6c00}
+.tile.medium{border-top:4px solid #f9a825}.tile.low{border-top:4px solid #1565c0}.tile.ok{border-top:4px solid #2e7d32}.tile.unknown{border-top:4px solid #9e9e9e}
+table{width:100%;border-collapse:collapse;background:#fff}th,td{border:1px solid #ddd;padding:.45rem .6rem;text-align:left;vertical-align:top}
+details{background:#fff;border:1px solid #ddd;border-radius:.5rem;padding:.6rem 1rem;margin:.5rem 0}summary{cursor:pointer;font-weight:600}
+footer{color:#555;font-size:.85rem;margin-top:2rem}
+</style></head><body>
+<h1>SAP BASIS Evidence Report — SID-1 client client-001</h1>
+<div class="verdict">Verdict: FAIL · Anonymised for external sharing</div>
+<p>Reference date: 2026-12-30 · Generated: 2026-12-29T19:04:35.548Z</p>
+<div class="tiles"><div class="tile critical"><div class="n">2</div><div>🔴 critical</div></div><div class="tile high"><div class="n">6</div><div>🟠 high</div></div><div class="tile medium"><div class="n">5</div><div>🟡 medium</div></div><div class="tile low"><div class="n">0</div><div>🔵 low</div></div><div class="tile ok"><div class="n">6</div><div>🟢 ok</div></div><div class="tile unknown"><div class="n">0</div><div>⚪ unknown</div></div></div>
+
+<h2>Findings (worst first)</h2>
+<table><thead><tr><th>Severity</th><th>Check</th><th>Summary</th><th>Verify in</th></tr></thead><tbody>
+<tr class="critical"><td>🔴 critical</td><td>Background jobs</td><td>3 cancelled job(s), 1 matching business-critical patterns.</td><td>SM37</td></tr>
+<tr class="critical"><td>🔴 critical</td><td>Transport imports</td><td>Transport DEVK900123 imported with return code 8 (error).</td><td>STMS</td></tr>
+<tr class="high"><td>🟠 high</td><td>Certificates</td><td>Certificate SSL Server Standard expires in 12 day(s) (2027-01-11).</td><td>STRUST</td></tr>
+<tr class="high"><td>🟠 high</td><td>Short dumps</td><td>12 short dump(s); most frequent: TIME_OUT (6).</td><td>ST22</td></tr>
+<tr class="high"><td>🟠 high</td><td>HANA backup age</td><td>Last successful Full data backup 30h ago (2026-12-28T18:00:00).</td><td>DBACOCKPIT / HANA Studio</td></tr>
+<tr class="high"><td>🟠 high</td><td>Enqueue locks</td><td>2 lock(s); oldest 39h; 1 older than 4h.</td><td>SM12</td></tr>
+<tr class="high"><td>🟠 high</td><td>Update errors</td><td>2 update error(s) — posted documents may be inconsistent.</td><td>SM13</td></tr>
+<tr class="high"><td>🟠 high</td><td>Work process utilisation</td><td>DIA work processes 17/20 busy (85%).</td><td>SM50</td></tr>
+<tr class="medium"><td>🟡 medium</td><td>HANA alerts</td><td>1 active HANA alert(s), worst severity medium.</td><td>DBACOCKPIT / HANA Studio</td></tr>
+<tr class="medium"><td>🟡 medium</td><td>Failed mail</td><td>17 failed mail message(s), oldest 1 day(s).</td><td>SOST</td></tr>
+<tr class="medium"><td>🟡 medium</td><td>tRFC/qRFC errors</td><td>1 queue(s)/destination(s) in error, 42 entr(ies), oldest 3 day(s).</td><td>SM58 / SMQ1 / SMQ2</td></tr>
+<tr class="medium"><td>🟡 medium</td><td>Spool usage</td><td>Spool numbers 78000/100000 used (78%); oldest request 12 day(s).</td><td>SP01 / SP12</td></tr>
+<tr class="medium"><td>🟡 medium</td><td>Transport imports</td><td>Transport DEVK900124 imported with return code 4 (warning).</td><td>STMS</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>Client openness</td><td>Client client-001 (role P) changes not allowed.</td><td>SCC4</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>HANA backup age</td><td>Last successful Log backup 1h ago (2026-12-29T23:30:00).</td><td>DBACOCKPIT / HANA Studio</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>System change option</td><td>Component Global: Not modifiable.</td><td>SE06</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>System change option</td><td>Component SAP_ABA: Not modifiable.</td><td>SE06</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>Work process utilisation</td><td>BTC work processes 4/10 busy (40%).</td><td>SM50</td></tr>
+<tr class="ok"><td>🟢 ok</td><td>Work process utilisation</td><td>UPD work processes 1/4 busy (25%).</td><td>SM50</td></tr>
+</tbody></table>
+<h2>Evidence per check</h2>
+
+    <details class="critical"><summary>🔴 Background jobs — critical</summary>
+    <p><strong>Summary:</strong> 3 cancelled job(s), 1 matching business-critical patterns.</p>
+    <p><strong>Why it matters:</strong> Cancelled jobs silently stop business processes (billing, payroll, interfaces) until someone notices downstream.</p>
+    <p><strong>Verify/fix:</strong> SM37 — SM37 &gt; cancelled job &gt; Job log / spool; fix cause, restart or reschedule, confirm the next run finishes.</p>
+    <ul><li>Business-critical pattern matched: Z_BILLING_RUN</li><li>Z_BILLING_RUN (20261230 020000, user user-1)</li><li>Z_INTERFACE_IDOC (20261230 031500, user user-1)</li><li>Z_REPORT_CLEANUP (20261229 230000, user user-1)</li></ul>
+    </details>
+
+    <details class="critical"><summary>🔴 Transport imports — critical</summary>
+    <p><strong>Summary:</strong> Transport DEVK900123 imported with return code 8 (error).</p>
+    <p><strong>Why it matters:</strong> RC &gt;= 8 means import steps failed; objects may be missing or inconsistent in the target system.</p>
+    <p><strong>Verify/fix:</strong> STMS — STMS &gt; import history &gt; transport log; fix cause and re-import or forward the corrected request.</p>
+    <ul><li>DEVK900123 RC=8 20261229 Sales pricing fix</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 Certificates — high</summary>
+    <p><strong>Summary:</strong> Certificate SSL Server Standard expires in 12 day(s) (2027-01-11).</p>
+    <p><strong>Why it matters:</strong> Expired certificates break SSO, interfaces and HTTPS integrations without warning at runtime.</p>
+    <p><strong>Verify/fix:</strong> STRUST — STRUST &gt; renew/replace the certificate in its PSE, distribute to partners, restart affected ICM/services if required.</p>
+    <ul><li>SSL Server Standard subject=CN=host-1.example.invalid issuer=Internal CA validTo=2027-01-11</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 Short dumps — high</summary>
+    <p><strong>Summary:</strong> 12 short dump(s); most frequent: TIME_OUT (6).</p>
+    <p><strong>Why it matters:</strong> Repeated dumps indicate defects or resource exhaustion; a single recurring exception is a fixable root cause, not noise.</p>
+    <p><strong>Verify/fix:</strong> ST22 — Open the most frequent exception in ST22, read the error analysis, fix or raise to the application owner; re-export after the fix.</p>
+    <ul><li>TIME_OUT: 6 dump(s)</li><li>MESSAGE_TYPE_X: 3 dump(s)</li><li>DBIF_RSQL_SQL_ERROR: 2 dump(s)</li><li>SYSTEM_NO_TASK_STORAGE: 1 dump(s)</li><li>Program ZREPORT_SALES: 4</li><li>Program RBDAPP01: 2</li><li>Program SAPMV45A: 2</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 HANA backup age — high</summary>
+    <p><strong>Summary:</strong> Last successful Full data backup 30h ago (2026-12-28T18:00:00).</p>
+    <p><strong>Why it matters:</strong> A full/data backup older than the daily cycle means recovery point objectives are already breached.</p>
+    <p><strong>Verify/fix:</strong> DBACOCKPIT / HANA Studio — DBACOCKPIT &gt; Backup &gt; check schedule, destination space and last error; run/verify a backup now if overdue.</p>
+    <ul><li>Full data backup: 2026-12-28T18:00:00 status=Successful</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 Enqueue locks — high</summary>
+    <p><strong>Summary:</strong> 2 lock(s); oldest 39h; 1 older than 4h.</p>
+    <p><strong>Why it matters:</strong> Stale locks block other users and batch jobs; locks surviving overnight usually mean a dead session or forgotten transaction.</p>
+    <p><strong>Verify/fix:</strong> SM12 — SM12 &gt; confirm with lock owner, then delete only confirmed stale locks; check SM50/SM66 for the owning session.</p>
+    <ul><li>user-7 on VBAK — 39h old</li><li>user-2 on MARA — -8h old</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 Update errors — high</summary>
+    <p><strong>Summary:</strong> 2 update error(s) — posted documents may be inconsistent.</p>
+    <p><strong>Why it matters:</strong> Update terminations mean dialog steps succeeded but database updates did not; financial/logistics data can be inconsistent.</p>
+    <p><strong>Verify/fix:</strong> SM13 — SM13 &gt; select error &gt; analyse; coordinate repeat/delete with functional owner, never delete blindly in production.</p>
+    <ul><li>30.12.2026 07:02:11 user user-2 tcode VA01</li><li>29.12.2026 19:48:52 user user-3 tcode FB01</li></ul>
+    </details>
+
+    <details class="high"><summary>🟠 Work process utilisation — high</summary>
+    <p><strong>Summary:</strong> DIA work processes 17/20 busy (85%).</p>
+    <p><strong>Why it matters:</strong> Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.</p>
+    <p><strong>Verify/fix:</strong> SM50 — SM50/SM66 &gt; identify long-running sessions; check SM21 and ST03N before restarting anything.</p>
+    <ul><li>DIA: 17/20 = 85%</li></ul>
+    </details>
+
+    <details class="medium"><summary>🟡 HANA alerts — medium</summary>
+    <p><strong>Summary:</strong> 1 active HANA alert(s), worst severity medium.</p>
+    <p><strong>Why it matters:</strong> HANA alerts flag memory, disk, replication and backup risks before they become outages.</p>
+    <p><strong>Verify/fix:</strong> DBACOCKPIT / HANA Studio — DBACOCKPIT &gt; Alerts &gt; follow the alert's recommended action; escalate critical alerts to the DBA immediately.</p>
+    <ul><li>Disk usage data volume [Medium] 78%</li></ul>
+    </details>
+
+    <details class="medium"><summary>🟡 Failed mail — medium</summary>
+    <p><strong>Summary:</strong> 17 failed mail message(s), oldest 1 day(s).</p>
+    <p><strong>Why it matters:</strong> Failed SOST mail means invoices, alerts and workflow notifications never left the system.</p>
+    <p><strong>Verify/fix:</strong> SOST — SOST &gt; select error &gt; trace; fix SMTP node (SCOT) or recipient, then resend.</p>
+    <ul><li>20261229 count=17 recipient=user-9</li></ul>
+    </details>
+
+    <details class="medium"><summary>🟡 tRFC/qRFC errors — medium</summary>
+    <p><strong>Summary:</strong> 1 queue(s)/destination(s) in error, 42 entr(ies), oldest 3 day(s).</p>
+    <p><strong>Why it matters:</strong> Stuck queues silently stop IDocs and integrations; age matters more than count for business impact.</p>
+    <p><strong>Verify/fix:</strong> SM58 / SMQ1 / SMQ2 — SM58/SMQ1/SMQ2 &gt; analyse error, fix destination/partner, then execute/retry queues in order.</p>
+    <ul><li>ZOUT_IDOC_QUEUE Outbound status=SYSFAIL count=42 oldest=20261227</li></ul>
+    </details>
+
+    <details class="medium"><summary>🟡 Spool usage — medium</summary>
+    <p><strong>Summary:</strong> Spool numbers 78000/100000 used (78%); oldest request 12 day(s).</p>
+    <p><strong>Why it matters:</strong> Exhausted spool numbers stop printing and background job spool output; ancient requests signal a dead printer/queue.</p>
+    <p><strong>Verify/fix:</strong> SP01 / SP12 — SP01/SP12 &gt; run spool reorganisation (RSPO0041) per retention policy; fix stuck output devices in SPAD.</p>
+    <ul><li>used=78000 total=100000 oldestDays=12</li></ul>
+    </details>
+
+    <details class="medium"><summary>🟡 Transport imports — medium</summary>
+    <p><strong>Summary:</strong> Transport DEVK900124 imported with return code 4 (warning).</p>
+    <p><strong>Why it matters:</strong> RC = 4 warnings are often harmless but must be read once and evidenced, not ignored by habit.</p>
+    <p><strong>Verify/fix:</strong> STMS — STMS &gt; transport log; confirm the warning is expected and record the decision.</p>
+    <ul><li>DEVK900124 RC=4 20261229 Report layout change</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 Client openness — ok</summary>
+    <p><strong>Summary:</strong> Client client-001 (role P) changes not allowed.</p>
+    <p><strong>Why it matters:</strong> An open production client allows direct changes that bypass transport control and audit.</p>
+    <p><strong>Verify/fix:</strong> SCC4 — SCC4 &gt; set production client to no changes/transports allowed; open only under approved change with re-close evidence.</p>
+    <ul><li>client=client-001 role=P changesAllowed=No protection=1</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 HANA backup age — ok</summary>
+    <p><strong>Summary:</strong> Last successful Log backup 1h ago (2026-12-29T23:30:00).</p>
+    <p><strong>Why it matters:</strong> Stale log backups widen the data-loss window and can fill the log volume.</p>
+    <p><strong>Verify/fix:</strong> DBACOCKPIT / HANA Studio — DBACOCKPIT &gt; Backup &gt; check schedule, destination space and last error; run/verify a backup now if overdue.</p>
+    <ul><li>Log backup: 2026-12-29T23:30:00 status=Successful</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 System change option — ok</summary>
+    <p><strong>Summary:</strong> Component Global: Not modifiable.</p>
+    <p><strong>Why it matters:</strong> A modifiable production system permits direct repository changes outside the transport landscape.</p>
+    <p><strong>Verify/fix:</strong> SE06 — SE06 &gt; set system change option to not modifiable in production; evidence any temporary opening in the change record.</p>
+    <ul><li>Global = Not modifiable</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 System change option — ok</summary>
+    <p><strong>Summary:</strong> Component SAP_ABA: Not modifiable.</p>
+    <p><strong>Why it matters:</strong> A modifiable production system permits direct repository changes outside the transport landscape.</p>
+    <p><strong>Verify/fix:</strong> SE06 — SE06 &gt; set system change option to not modifiable in production; evidence any temporary opening in the change record.</p>
+    <ul><li>SAP_ABA = Not modifiable</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 Work process utilisation — ok</summary>
+    <p><strong>Summary:</strong> BTC work processes 4/10 busy (40%).</p>
+    <p><strong>Why it matters:</strong> Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.</p>
+    <p><strong>Verify/fix:</strong> SM50 — SM50/SM66 &gt; identify long-running sessions; check SM21 and ST03N before restarting anything.</p>
+    <ul><li>BTC: 4/10 = 40%</li></ul>
+    </details>
+
+    <details class="ok"><summary>🟢 Work process utilisation — ok</summary>
+    <p><strong>Summary:</strong> UPD work processes 1/4 busy (25%).</p>
+    <p><strong>Why it matters:</strong> Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.</p>
+    <p><strong>Verify/fix:</strong> SM50 — SM50/SM66 &gt; identify long-running sessions; check SM21 and ST03N before restarting anything.</p>
+    <ul><li>UPD: 1/4 = 25%</li></ul>
+    </details>
+<h2>Appendix: inputs</h2>
+<table><thead><tr><th>Export</th><th>File</th><th>Rows</th><th>SHA-256</th><th>Warnings/errors</th></tr></thead><tbody>
+<tr><td>dumps</td><td>dumps.csv</td><td>12</td><td><code>a1ce694ad74a…</code></td><td>—</td></tr>
+<tr><td>jobs</td><td>jobs.csv</td><td>4</td><td><code>a5a218abfa5d…</code></td><td>—</td></tr>
+<tr><td>updates</td><td>updates.csv</td><td>2</td><td><code>ecfeed91062f…</code></td><td>—</td></tr>
+<tr><td>locks</td><td>locks.csv</td><td>2</td><td><code>1f3172e6c208…</code></td><td>—</td></tr>
+<tr><td>transports</td><td>transports.csv</td><td>3</td><td><code>23080b9e9c63…</code></td><td>—</td></tr>
+<tr><td>certificates</td><td>certificates.csv</td><td>2</td><td><code>8582956a1094…</code></td><td>—</td></tr>
+<tr><td>hanaAlerts</td><td>hana-alerts.csv</td><td>1</td><td><code>6694cd624a5e…</code></td><td>—</td></tr>
+<tr><td>hanaBackup</td><td>hana-backup.csv</td><td>2</td><td><code>90cbff5e2fea…</code></td><td>—</td></tr>
+<tr><td>workProcesses</td><td>workprocesses.csv</td><td>3</td><td><code>de8e5c98c7ae…</code></td><td>—</td></tr>
+<tr><td>spool</td><td>spool.csv</td><td>1</td><td><code>2dc7e8272b66…</code></td><td>—</td></tr>
+<tr><td>rfc</td><td>rfc.csv</td><td>1</td><td><code>f2ac3214b926…</code></td><td>—</td></tr>
+<tr><td>mail</td><td>mail.csv</td><td>1</td><td><code>7241722de32e…</code></td><td>—</td></tr>
+<tr><td>clients</td><td>clients.csv</td><td>1</td><td><code>b5bfccebf279…</code></td><td>—</td></tr>
+<tr><td>systemChange</td><td>system-change.csv</td><td>2</td><td><code>a4292e8535df…</code></td><td>—</td></tr>
+</tbody></table>
+<footer>Generated offline by sap-basis-evidence-kit v1.0.0 from standard exports. A missing export is reported UNKNOWN, never OK. Verify every finding in the named transaction before acting.</footer>
+</body></html>

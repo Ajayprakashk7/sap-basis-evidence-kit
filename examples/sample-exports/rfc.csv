@@ -1,0 +1,2 @@
+queue,direction,status,count,oldestDate
+ZOUT_IDOC_QUEUE,Outbound,SYSFAIL,42,20261227

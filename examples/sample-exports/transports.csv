@@ -1,0 +1,4 @@
+transport,returnCode,importDate,importTime,system,description
+DEVK900123,8,20261229,220000,PRD,Sales pricing fix
+DEVK900124,4,20261229,221500,PRD,Report layout change
+DEVK900125,0,20261229,223000,PRD,User exit enhancement

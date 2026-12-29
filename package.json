@@ -1,0 +1,60 @@
+{
+  "author": "Ajay Prakash",
+  "bin": {
+    "sap-evidence": "./dist/cli.js"
+  },
+  "bugs": {
+    "url": "https://github.com/Ajayprakashk7/sap-basis-evidence-kit/issues"
+  },
+  "description": "Offline SAP BASIS health-check evidence reports from standard ALV/CSV exports. No RFC, GUI, MCP or Solution Manager access required.",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist",
+    "skills",
+    "examples",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "homepage": "https://github.com/Ajayprakashk7/sap-basis-evidence-kit",
+  "keywords": [
+    "sap",
+    "basis",
+    "health-check",
+    "evidence",
+    "audit",
+    "hana",
+    "st22",
+    "sm37",
+    "strust",
+    "offline"
+  ],
+  "license": "MIT",
+  "main": "./dist/index.js",
+  "name": "sap-basis-evidence-kit",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Ajayprakashk7/sap-basis-evidence-kit.git"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "example": "npm run build && node dist/cli.js check examples/sample-exports --out examples --name sample-report --anonymise --fail-on never",
+    "prepack": "npm run build",
+    "test": "npm run build && node --test \"test/*.test.mjs\""
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "1.0.0"
+}
