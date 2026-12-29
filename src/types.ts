@@ -57,6 +57,7 @@ export interface Report {
 export interface ReportDiff {
   newFindings: Finding[];
   resolvedFindings: Finding[];
+  unverifiedFindings: Finding[];
   changedFindings: Array<{ fingerprint: string; title: string; from: Severity; to: Severity }>;
 }
 

@@ -62,7 +62,7 @@ function cmdCheck(args: string[]): number {
   console.log(`Verdict: ${report.verdict} (critical ${report.counts.critical}, high ${report.counts.high}, ` +
     `medium ${report.counts.medium}, low ${report.counts.low}, ok ${report.counts.ok}, unknown ${report.counts.unknown})`);
   if (report.diff) {
-    console.log(`Diff: ${report.diff.newFindings.length} new, ${report.diff.resolvedFindings.length} resolved, ${report.diff.changedFindings.length} changed.`);
+    console.log(`Diff: ${report.diff.newFindings.length} new, ${report.diff.resolvedFindings.length} resolved, ${report.diff.changedFindings.length} changed, ${report.diff.unverifiedFindings.length} unverified.`);
   }
   for (const p of written) console.log(`Wrote ${p}`);
   const failOn = (argValue(args, "--fail-on") ?? "high") as Severity | "never";

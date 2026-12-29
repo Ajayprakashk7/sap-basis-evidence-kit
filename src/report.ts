@@ -57,6 +57,7 @@ export function renderMarkdown(report: Report): string {
     lines.push(`- Severity changes: ${report.diff.changedFindings.length}`);
     for (const f of report.diff.newFindings) lines.push(`  - NEW ${ICON[f.severity]} ${f.title}: ${f.summary}`);
     for (const f of report.diff.resolvedFindings) lines.push(`  - RESOLVED ${f.title}: ${f.summary}`);
+    for (const f of report.diff.unverifiedFindings) lines.push(`  - UNVERIFIED ${f.title}: missing or unknown evidence`);
     for (const c of report.diff.changedFindings) lines.push(`  - CHANGED ${c.title}: ${c.from} → ${c.to}`);
     lines.push("");
   }
@@ -113,6 +114,7 @@ export function renderHtml(report: Report): string {
     <p>New: ${report.diff.newFindings.length} · Resolved: ${report.diff.resolvedFindings.length} · Changed: ${report.diff.changedFindings.length}</p>
     <ul>${report.diff.newFindings.map((f) => `<li>NEW ${ICON[f.severity]} ${esc(f.title)}: ${esc(f.summary)}</li>`).join("")}
     ${report.diff.resolvedFindings.map((f) => `<li>RESOLVED ${esc(f.title)}: ${esc(f.summary)}</li>`).join("")}
+    ${report.diff.unverifiedFindings.map(f => `<li>UNVERIFIED ${esc(f.title)}: missing or unknown evidence</li>`).join("")}
     ${report.diff.changedFindings.map((c) => `<li>CHANGED ${esc(c.title)}: ${c.from} → ${c.to}</li>`).join("")}</ul>` : "";
   return `<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">

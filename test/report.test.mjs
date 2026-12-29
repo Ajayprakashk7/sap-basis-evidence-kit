@@ -42,7 +42,7 @@ test("anonymiser is stable, removes identifiers, keeps numbers intact", () => {
   assert.equal(anon.anonymised, true);
 });
 
-test("diff: new, resolved, changed", () => {
+test("diff: new, unverified, changed", () => {
   const { meta, inputs } = loadExports(SAMPLE);
   const before = buildReport(inputs, meta, mergeConfig());
   const after = JSON.parse(JSON.stringify(before));
@@ -52,7 +52,8 @@ test("diff: new, resolved, changed", () => {
   cert.severity = "critical";
   const diff = diffReports(before, after);
   assert.equal(diff.newFindings.length, 1);
-  assert.equal(diff.resolvedFindings.length, 1);
+  assert.equal(diff.resolvedFindings.length, 0);
+  assert.equal(diff.unverifiedFindings.length, 1);
   assert.equal(diff.changedFindings.length, 1);
   assert.equal(diff.changedFindings[0].from, "high");
 });
@@ -90,4 +91,15 @@ test("CLI: exit codes, formats, init, schemas, previous diff", () => {
   const schemas = execFileSync("node", [cli, "schemas"], { encoding: "utf8" });
   assert.match(schemas, /ST22/);
   assert.match(schemas, /STRUST/);
+});
+
+test("require positive evidence to resolve a prior issue", () => {
+  const row = severity => ({severity, fingerprint: "certificates:demo"});
+  const report = (...states) => ({findings: states.map(row)});
+  for (const states of [[], ["unknown"], ["unknown","ok"]]) {
+    const diff = diffReports(report("critical"), report(...states));
+    assert.equal(diff.resolvedFindings.length, 0);
+    assert.equal(diff.unverifiedFindings.length, 1);
+  }
+  assert.equal(diffReports(report("critical"), report("ok")).resolvedFindings.length, 1);
 });
