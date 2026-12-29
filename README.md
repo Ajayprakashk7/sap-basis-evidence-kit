@@ -1,6 +1,8 @@
 # sap-basis-evidence-kit
 
-![sap-basis-evidence-kit](assets/readme-banner.png)
+![Actual privacy-reduced report from synthetic sample exports](assets/readme-banner.png)
+
+*Actual HTML report generated from the included synthetic example, not a live SAP system.*
 
 **Offline SAP BASIS health-check evidence reports from standard exports.**
 No RFC, no GUI scripting, no MCP server, no Solution Manager / Cloud ALM access required.
