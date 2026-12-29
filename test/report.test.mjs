@@ -25,7 +25,7 @@ test("sample exports load and produce FAIL with all checks evidenced", () => {
   assert.ok(!html.includes("http://") && !html.includes("https://cdn"), "self-contained, no CDN");
 });
 
-test("anonymiser is stable, removes identifiers, keeps numbers intact", () => {
+test("safe share mode removes raw text and preserves status/counts", () => {
   const { meta, inputs } = loadExports(SAMPLE);
   const report = buildReport(inputs, meta, mergeConfig());
   const map1 = collectSensitiveValues(inputs, meta);
@@ -36,9 +36,11 @@ test("anonymiser is stable, removes identifiers, keeps numbers intact", () => {
   for (const leaked of ["sapprd01", "USER-A", "basis-consultant", "billing-alerts@example.invalid"]) {
     assert.ok(!text.includes(leaked), `leaked ${leaked}`);
   }
-  assert.match(text, /SID-1/);
-  assert.match(text, /client-001/);
-  assert.ok(text.includes("100000"), "spool total 100000 must not be mangled by client 100");
+  assert.equal(anon.comparisonId, null);
+  assert.deepEqual(anon.counts, report.counts);
+  assert.ok(anon.findings.every((f) => f.evidence.length === 0));
+  assert.ok(anon.inputs.every((i) => i.sha256 === null));
+  assert.ok(!text.includes("DEVK900123"));
   assert.equal(anon.anonymised, true);
 });
 
@@ -47,7 +49,7 @@ test("diff: new, resolved, changed", () => {
   const before = buildReport(inputs, meta, mergeConfig());
   const after = JSON.parse(JSON.stringify(before));
   after.findings = after.findings.filter((f) => !f.fingerprint.startsWith("transports:DEVK900123"));
-  after.findings.push({ ...after.findings[0], fingerprint: "dumps:new", severity: "medium", title: "Short dumps" });
+  after.findings.push({ ...after.findings.find((f) => f.checkId === "dumps"), fingerprint: "dumps:new", severity: "medium", title: "Short dumps" });
   const cert = after.findings.find((f) => f.checkId === "certificates");
   cert.severity = "critical";
   const diff = diffReports(before, after);
@@ -75,14 +77,16 @@ test("CLI: exit codes, formats, init, schemas, previous diff", () => {
   const cli = new URL("../dist/cli.js", import.meta.url).pathname;
   const out = mkdtempSync(join(tmpdir(), "sap-ev-out-"));
   let code = 0;
+  const key = join(out, "scope.key");
+  execFileSync("node", [cli, "init-key", key]);
   try {
-    execFileSync("node", [cli, "check", SAMPLE, "--out", out], { stdio: "pipe" });
+    execFileSync("node", [cli, "check", SAMPLE, "--out", out, "--scope-key", key], { stdio: "pipe" });
   } catch (e) { code = e.status; }
   assert.equal(code, 2, "FAIL sample must exit 2 with default --fail-on high");
   for (const ext of ["md", "html", "json"]) assert.ok(existsSync(join(out, `evidence-report.${ext}`)));
   const prev = join(out, "evidence-report.json");
   const stdout = execFileSync("node",
-    [cli, "check", SAMPLE, "--out", out, "--previous", prev, "--fail-on", "never"], { encoding: "utf8" });
+    [cli, "check", SAMPLE, "--out", out, "--name", "next", "--scope-key", key, "--previous", prev, "--fail-on", "never"], { encoding: "utf8" });
   assert.match(stdout, /Diff: 0 new, 0 resolved, 0 changed/);
   const initDir = join(out, "templates");
   execFileSync("node", [cli, "init", initDir], { stdio: "pipe" });

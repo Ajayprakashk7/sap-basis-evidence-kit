@@ -1,1 +1,9 @@
-{"system":"PRD","client":"100","environment":"production","collectedAt":"2026-12-30","collectedBy":"basis-consultant","hostname":"sapprd01"}
+{
+  "system": "PRD",
+  "client": "100",
+  "environment": "production",
+  "collectedAt": "2026-12-30T09:00:00Z",
+  "collectedBy": "basis-consultant",
+  "hostname": "sapprd01",
+  "scope": "synthetic-daily-health"
+}

@@ -12,7 +12,7 @@ function inputsWith(id, rows) {
   return map;
 }
 function severityOf(id, rows, cfg = mergeConfig(), meta = {}) {
-  const report = buildReport(inputsWith(id, rows), { collectedAt: "2026-12-30", ...meta }, cfg, REF);
+  const report = buildReport(inputsWith(id, rows), { collectedAt: REF.toISOString(), ...meta }, cfg, REF);
   return report.findings.filter((f) => f.checkId === id);
 }
 const dumps = (n, ex = "TIME_OUT") => Array.from({ length: n }, () => ({ date: "30.12.2026", exception: ex, program: "Z1" }));

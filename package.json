@@ -26,7 +26,9 @@
     "examples",
     "README.md",
     "LICENSE",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md"
   ],
   "homepage": "https://github.com/Ajayprakashk7/sap-basis-evidence-kit",
   "keywords": [
@@ -50,11 +52,11 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "example": "npm run build && node dist/cli.js check examples/sample-exports --out examples --name sample-report --anonymise --fail-on never",
+    "example": "npm run build && node dist/cli.js check examples/sample-exports --out reports --name evidence-report --fail-on never",
     "prepack": "npm run build",
-    "test": "npm run build && node --test test/*.test.mjs"
+    "test": "npm run build && node --test"
   },
   "type": "module",
   "types": "./dist/index.d.ts",
-  "version": "1.0.0"
+  "version": "2.0.0"
 }

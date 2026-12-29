@@ -1,434 +1,381 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "tool": {
     "name": "sap-basis-evidence-kit",
-    "version": "1.0.0"
+    "version": "2.0.0"
   },
-  "generatedAt": "2026-12-29T19:04:35.548Z",
-  "referenceDate": "2026-12-30T00:00:00.000Z",
+  "generatedAt": "2026-12-29T19:30:44.026Z",
+  "referenceDate": "2026-12-30T09:00:00.000Z",
+  "comparisonId": null,
   "meta": {
-    "system": "SID-1",
-    "client": "client-001",
-    "environment": "production",
-    "collectedAt": "2026-12-30",
-    "collectedBy": "user-8",
-    "hostname": "host-1"
+    "environment": "production"
   },
   "anonymised": true,
   "verdict": "FAIL",
   "counts": {
-    "critical": 2,
+    "critical": 3,
     "high": 6,
     "medium": 5,
     "low": 0,
-    "ok": 6,
+    "ok": 5,
     "unknown": 0
   },
   "findings": [
     {
+      "checkId": "hanaBackup",
+      "title": "HANA backup age",
+      "severity": "critical",
+      "summary": "HANA backup age: critical; reported count 1. Private details withheld.",
+      "fingerprint": "hanaBackup:redacted:0",
+      "count": 1,
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "DBACOCKPIT / HANA Studio"
+    },
+    {
       "checkId": "jobs",
       "title": "Background jobs",
       "severity": "critical",
-      "summary": "3 cancelled job(s), 1 matching business-critical patterns.",
-      "evidence": [
-        "Business-critical pattern matched: Z_BILLING_RUN",
-        "Z_BILLING_RUN (20261230 020000, user user-1)",
-        "Z_INTERFACE_IDOC (20261230 031500, user user-1)",
-        "Z_REPORT_CLEANUP (20261229 230000, user user-1)"
-      ],
+      "summary": "Background jobs: critical; reported count 3. Private details withheld.",
+      "fingerprint": "jobs:redacted:1",
       "count": 3,
-      "rationale": "Cancelled jobs silently stop business processes (billing, payroll, interfaces) until someone notices downstream.",
-      "fix": "SM37 > cancelled job > Job log / spool; fix cause, restart or reschedule, confirm the next run finishes.",
-      "verifyTransaction": "SM37",
-      "fingerprint": "jobs:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM37"
     },
     {
       "checkId": "transports",
       "title": "Transport imports",
       "severity": "critical",
-      "summary": "Transport DEVK900123 imported with return code 8 (error).",
-      "evidence": [
-        "DEVK900123 RC=8 20261229 Sales pricing fix"
-      ],
+      "summary": "Transport imports: critical; reported count 1. Private details withheld.",
+      "fingerprint": "transports:redacted:2",
       "count": 1,
-      "rationale": "RC >= 8 means import steps failed; objects may be missing or inconsistent in the target system.",
-      "fix": "STMS > import history > transport log; fix cause and re-import or forward the corrected request.",
-      "verifyTransaction": "STMS",
-      "fingerprint": "transports:DEVK900123"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "STMS"
     },
     {
       "checkId": "certificates",
       "title": "Certificates",
       "severity": "high",
-      "summary": "Certificate SSL Server Standard expires in 12 day(s) (2027-01-11).",
-      "evidence": [
-        "SSL Server Standard subject=CN=host-1.example.invalid issuer=Internal CA validTo=2027-01-11"
-      ],
+      "summary": "Certificates: high; reported count 1. Private details withheld.",
+      "fingerprint": "certificates:redacted:3",
       "count": 1,
-      "rationale": "Expired certificates break SSO, interfaces and HTTPS integrations without warning at runtime.",
-      "fix": "STRUST > renew/replace the certificate in its PSE, distribute to partners, restart affected ICM/services if required.",
-      "verifyTransaction": "STRUST",
-      "fingerprint": "certificates:SSL Server Standard"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "STRUST"
     },
     {
       "checkId": "dumps",
       "title": "Short dumps",
       "severity": "high",
-      "summary": "12 short dump(s); most frequent: TIME_OUT (6).",
-      "evidence": [
-        "TIME_OUT: 6 dump(s)",
-        "MESSAGE_TYPE_X: 3 dump(s)",
-        "DBIF_RSQL_SQL_ERROR: 2 dump(s)",
-        "SYSTEM_NO_TASK_STORAGE: 1 dump(s)",
-        "Program ZREPORT_SALES: 4",
-        "Program RBDAPP01: 2",
-        "Program SAPMV45A: 2"
-      ],
+      "summary": "Short dumps: high; reported count 12. Private details withheld.",
+      "fingerprint": "dumps:redacted:4",
       "count": 12,
-      "rationale": "Repeated dumps indicate defects or resource exhaustion; a single recurring exception is a fixable root cause, not noise.",
-      "fix": "Open the most frequent exception in ST22, read the error analysis, fix or raise to the application owner; re-export after the fix.",
-      "verifyTransaction": "ST22",
-      "fingerprint": "dumps:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "ST22"
     },
     {
       "checkId": "hanaBackup",
       "title": "HANA backup age",
       "severity": "high",
-      "summary": "Last successful Full data backup 30h ago (2026-12-28T18:00:00).",
-      "evidence": [
-        "Full data backup: 2026-12-28T18:00:00 status=Successful"
-      ],
+      "summary": "HANA backup age: high; reported count 1. Private details withheld.",
+      "fingerprint": "hanaBackup:redacted:5",
       "count": 1,
-      "rationale": "A full/data backup older than the daily cycle means recovery point objectives are already breached.",
-      "fix": "DBACOCKPIT > Backup > check schedule, destination space and last error; run/verify a backup now if overdue.",
-      "verifyTransaction": "DBACOCKPIT / HANA Studio",
-      "fingerprint": "hanaBackup:Full data backup"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "DBACOCKPIT / HANA Studio"
     },
     {
       "checkId": "locks",
       "title": "Enqueue locks",
       "severity": "high",
-      "summary": "2 lock(s); oldest 39h; 1 older than 4h.",
-      "evidence": [
-        "user-7 on VBAK — 39h old",
-        "user-2 on MARA — -8h old"
-      ],
+      "summary": "Enqueue locks: high; reported count 2. Private details withheld.",
+      "fingerprint": "locks:redacted:6",
       "count": 2,
-      "rationale": "Stale locks block other users and batch jobs; locks surviving overnight usually mean a dead session or forgotten transaction.",
-      "fix": "SM12 > confirm with lock owner, then delete only confirmed stale locks; check SM50/SM66 for the owning session.",
-      "verifyTransaction": "SM12",
-      "fingerprint": "locks:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM12"
     },
     {
       "checkId": "updates",
       "title": "Update errors",
       "severity": "high",
-      "summary": "2 update error(s) — posted documents may be inconsistent.",
-      "evidence": [
-        "30.12.2026 07:02:11 user user-2 tcode VA01",
-        "29.12.2026 19:48:52 user user-3 tcode FB01"
-      ],
+      "summary": "Update errors: high; reported count 2. Private details withheld.",
+      "fingerprint": "updates:redacted:7",
       "count": 2,
-      "rationale": "Update terminations mean dialog steps succeeded but database updates did not; financial/logistics data can be inconsistent.",
-      "fix": "SM13 > select error > analyse; coordinate repeat/delete with functional owner, never delete blindly in production.",
-      "verifyTransaction": "SM13",
-      "fingerprint": "updates:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM13"
     },
     {
       "checkId": "workProcesses",
       "title": "Work process utilisation",
       "severity": "high",
-      "summary": "DIA work processes 17/20 busy (85%).",
-      "evidence": [
-        "DIA: 17/20 = 85%"
-      ],
+      "summary": "Work process utilisation: high; reported count 17. Private details withheld.",
+      "fingerprint": "workProcesses:redacted:8",
       "count": 17,
-      "rationale": "Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.",
-      "fix": "SM50/SM66 > identify long-running sessions; check SM21 and ST03N before restarting anything.",
-      "verifyTransaction": "SM50",
-      "fingerprint": "workProcesses:DIA"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM50"
     },
     {
       "checkId": "hanaAlerts",
       "title": "HANA alerts",
       "severity": "medium",
-      "summary": "1 active HANA alert(s), worst severity medium.",
-      "evidence": [
-        "Disk usage data volume [Medium] 78%"
-      ],
+      "summary": "HANA alerts: medium; reported count 1. Private details withheld.",
+      "fingerprint": "hanaAlerts:redacted:9",
       "count": 1,
-      "rationale": "HANA alerts flag memory, disk, replication and backup risks before they become outages.",
-      "fix": "DBACOCKPIT > Alerts > follow the alert's recommended action; escalate critical alerts to the DBA immediately.",
-      "verifyTransaction": "DBACOCKPIT / HANA Studio",
-      "fingerprint": "hanaAlerts:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "DBACOCKPIT / HANA Studio"
     },
     {
       "checkId": "mail",
       "title": "Failed mail",
       "severity": "medium",
-      "summary": "17 failed mail message(s), oldest 1 day(s).",
-      "evidence": [
-        "20261229 count=17 recipient=user-9"
-      ],
+      "summary": "Failed mail: medium; reported count 17. Private details withheld.",
+      "fingerprint": "mail:redacted:10",
       "count": 17,
-      "rationale": "Failed SOST mail means invoices, alerts and workflow notifications never left the system.",
-      "fix": "SOST > select error > trace; fix SMTP node (SCOT) or recipient, then resend.",
-      "verifyTransaction": "SOST",
-      "fingerprint": "mail:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SOST"
     },
     {
       "checkId": "rfc",
       "title": "tRFC/qRFC errors",
       "severity": "medium",
-      "summary": "1 queue(s)/destination(s) in error, 42 entr(ies), oldest 3 day(s).",
-      "evidence": [
-        "ZOUT_IDOC_QUEUE Outbound status=SYSFAIL count=42 oldest=20261227"
-      ],
+      "summary": "tRFC/qRFC errors: medium; reported count 42. Private details withheld.",
+      "fingerprint": "rfc:redacted:11",
       "count": 42,
-      "rationale": "Stuck queues silently stop IDocs and integrations; age matters more than count for business impact.",
-      "fix": "SM58/SMQ1/SMQ2 > analyse error, fix destination/partner, then execute/retry queues in order.",
-      "verifyTransaction": "SM58 / SMQ1 / SMQ2",
-      "fingerprint": "rfc:all"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM58 / SMQ1 / SMQ2"
     },
     {
       "checkId": "spool",
       "title": "Spool usage",
       "severity": "medium",
-      "summary": "Spool numbers 78000/100000 used (78%); oldest request 12 day(s).",
-      "evidence": [
-        "used=78000 total=100000 oldestDays=12"
-      ],
-      "count": 78000,
-      "rationale": "Exhausted spool numbers stop printing and background job spool output; ancient requests signal a dead printer/queue.",
-      "fix": "SP01/SP12 > run spool reorganisation (RSPO0041) per retention policy; fix stuck output devices in SPAD.",
-      "verifyTransaction": "SP01 / SP12",
-      "fingerprint": "spool:all"
+      "summary": "Spool usage: medium; reported count 1. Private details withheld.",
+      "fingerprint": "spool:redacted:12",
+      "count": 1,
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SP01 / SP12"
     },
     {
       "checkId": "transports",
       "title": "Transport imports",
       "severity": "medium",
-      "summary": "Transport DEVK900124 imported with return code 4 (warning).",
-      "evidence": [
-        "DEVK900124 RC=4 20261229 Report layout change"
-      ],
+      "summary": "Transport imports: medium; reported count 1. Private details withheld.",
+      "fingerprint": "transports:redacted:13",
       "count": 1,
-      "rationale": "RC = 4 warnings are often harmless but must be read once and evidenced, not ignored by habit.",
-      "fix": "STMS > transport log; confirm the warning is expected and record the decision.",
-      "verifyTransaction": "STMS",
-      "fingerprint": "transports:DEVK900124"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "STMS"
     },
     {
       "checkId": "clients",
       "title": "Client openness",
       "severity": "ok",
-      "summary": "Client client-001 (role P) changes not allowed.",
-      "evidence": [
-        "client=client-001 role=P changesAllowed=No protection=1"
-      ],
+      "summary": "Client openness: ok; reported count 1. Private details withheld.",
+      "fingerprint": "clients:redacted:14",
       "count": 1,
-      "rationale": "An open production client allows direct changes that bypass transport control and audit.",
-      "fix": "SCC4 > set production client to no changes/transports allowed; open only under approved change with re-close evidence.",
-      "verifyTransaction": "SCC4",
-      "fingerprint": "clients:client-001"
-    },
-    {
-      "checkId": "hanaBackup",
-      "title": "HANA backup age",
-      "severity": "ok",
-      "summary": "Last successful Log backup 1h ago (2026-12-29T23:30:00).",
-      "evidence": [
-        "Log backup: 2026-12-29T23:30:00 status=Successful"
-      ],
-      "count": 1,
-      "rationale": "Stale log backups widen the data-loss window and can fill the log volume.",
-      "fix": "DBACOCKPIT > Backup > check schedule, destination space and last error; run/verify a backup now if overdue.",
-      "verifyTransaction": "DBACOCKPIT / HANA Studio",
-      "fingerprint": "hanaBackup:Log backup"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SCC4"
     },
     {
       "checkId": "systemChange",
       "title": "System change option",
       "severity": "ok",
-      "summary": "Component Global: Not modifiable.",
-      "evidence": [
-        "Global = Not modifiable"
-      ],
+      "summary": "System change option: ok; reported count 1. Private details withheld.",
+      "fingerprint": "systemChange:redacted:15",
       "count": 1,
-      "rationale": "A modifiable production system permits direct repository changes outside the transport landscape.",
-      "fix": "SE06 > set system change option to not modifiable in production; evidence any temporary opening in the change record.",
-      "verifyTransaction": "SE06",
-      "fingerprint": "systemChange:Global"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SE06"
     },
     {
       "checkId": "systemChange",
       "title": "System change option",
       "severity": "ok",
-      "summary": "Component SAP_ABA: Not modifiable.",
-      "evidence": [
-        "SAP_ABA = Not modifiable"
-      ],
+      "summary": "System change option: ok; reported count 1. Private details withheld.",
+      "fingerprint": "systemChange:redacted:16",
       "count": 1,
-      "rationale": "A modifiable production system permits direct repository changes outside the transport landscape.",
-      "fix": "SE06 > set system change option to not modifiable in production; evidence any temporary opening in the change record.",
-      "verifyTransaction": "SE06",
-      "fingerprint": "systemChange:SAP_ABA"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SE06"
     },
     {
       "checkId": "workProcesses",
       "title": "Work process utilisation",
       "severity": "ok",
-      "summary": "BTC work processes 4/10 busy (40%).",
-      "evidence": [
-        "BTC: 4/10 = 40%"
-      ],
+      "summary": "Work process utilisation: ok; reported count 4. Private details withheld.",
+      "fingerprint": "workProcesses:redacted:17",
       "count": 4,
-      "rationale": "Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.",
-      "fix": "SM50/SM66 > identify long-running sessions; check SM21 and ST03N before restarting anything.",
-      "verifyTransaction": "SM50",
-      "fingerprint": "workProcesses:BTC"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM50"
     },
     {
       "checkId": "workProcesses",
       "title": "Work process utilisation",
       "severity": "ok",
-      "summary": "UPD work processes 1/4 busy (25%).",
-      "evidence": [
-        "UPD: 1/4 = 25%"
-      ],
+      "summary": "Work process utilisation: ok; reported count 1. Private details withheld.",
+      "fingerprint": "workProcesses:redacted:18",
       "count": 1,
-      "rationale": "Saturated dialog/update work processes queue users and postings; client-001% DIA means the system feels hung.",
-      "fix": "SM50/SM66 > identify long-running sessions; check SM21 and ST03N before restarting anything.",
-      "verifyTransaction": "SM50",
-      "fingerprint": "workProcesses:UPD"
+      "evidence": [],
+      "rationale": "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+      "fix": "Review the private evidence locally and verify in the named transaction.",
+      "verifyTransaction": "SM50"
     }
   ],
   "inputs": [
     {
       "id": "dumps",
-      "fileName": "dumps.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 12,
       "warnings": [],
-      "errors": [],
-      "sha256": "a1ce694ad74aec18c7b1cbbb58d0fd420def44806ae84c73d2f62d6f58d4477f",
-      "rowCount": 12
+      "errors": []
     },
     {
       "id": "jobs",
-      "fileName": "jobs.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 4,
       "warnings": [],
-      "errors": [],
-      "sha256": "a5a218abfa5dce439753b1d37f5854b6802afdbfba0a901a0ce53d328addda25",
-      "rowCount": 4
+      "errors": []
     },
     {
       "id": "updates",
-      "fileName": "updates.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 2,
       "warnings": [],
-      "errors": [],
-      "sha256": "ecfeed91062f112fa034a66246581c2baece4514aee31db719c17c014e53d281",
-      "rowCount": 2
+      "errors": []
     },
     {
       "id": "locks",
-      "fileName": "locks.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 2,
       "warnings": [],
-      "errors": [],
-      "sha256": "1f3172e6c208158a611347a623385127a5897e426c7015bf1e7e4132bf2f105b",
-      "rowCount": 2
+      "errors": []
     },
     {
       "id": "transports",
-      "fileName": "transports.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 3,
       "warnings": [],
-      "errors": [],
-      "sha256": "23080b9e9c63f5fb0f33384289102a676e1992c16083af66a582bc915035b355",
-      "rowCount": 3
+      "errors": []
     },
     {
       "id": "certificates",
-      "fileName": "certificates.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 2,
       "warnings": [],
-      "errors": [],
-      "sha256": "8582956a1094803057f2b4853e1a19df740bdeac86e23425e899cde5ed5d84ab",
-      "rowCount": 2
+      "errors": []
     },
     {
       "id": "hanaAlerts",
-      "fileName": "hana-alerts.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 1,
       "warnings": [],
-      "errors": [],
-      "sha256": "6694cd624a5efa43e29278ab1177e86a24b6d2b4795de1fc6c7a42b26bf93dec",
-      "rowCount": 1
+      "errors": []
     },
     {
       "id": "hanaBackup",
-      "fileName": "hana-backup.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 2,
       "warnings": [],
-      "errors": [],
-      "sha256": "90cbff5e2fea402281d839680cbf1222fb49a8cef9f8630933b62102f39a7aa9",
-      "rowCount": 2
+      "errors": []
     },
     {
       "id": "workProcesses",
-      "fileName": "workprocesses.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 3,
       "warnings": [],
-      "errors": [],
-      "sha256": "de8e5c98c7ae881ad2a9cf693c9787f7636e397a3a66afdfc965a184f283f12b",
-      "rowCount": 3
+      "errors": []
     },
     {
       "id": "spool",
-      "fileName": "spool.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 1,
       "warnings": [],
-      "errors": [],
-      "sha256": "2dc7e8272b668d80f9da30398611d2f1fb6559cca7fa8f4db1f8279f6719598c",
-      "rowCount": 1
+      "errors": []
     },
     {
       "id": "rfc",
-      "fileName": "rfc.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 1,
       "warnings": [],
-      "errors": [],
-      "sha256": "f2ac3214b9267278c1144db3b40c95bec1bfb5ca5b20d3d09183317f6afba33e",
-      "rowCount": 1
+      "errors": []
     },
     {
       "id": "mail",
-      "fileName": "mail.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 1,
       "warnings": [],
-      "errors": [],
-      "sha256": "7241722de32e600a0c4b59b811f21992507fd31177ca8b7680edbd0102fdf7a4",
-      "rowCount": 1
+      "errors": []
     },
     {
       "id": "clients",
-      "fileName": "clients.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 1,
       "warnings": [],
-      "errors": [],
-      "sha256": "b5bfccebf279f6664d74b4860bdd286b9ddc56d3a34a0f8e49da4199fe3cf3c3",
-      "rowCount": 1
+      "errors": []
     },
     {
       "id": "systemChange",
-      "fileName": "system-change.csv",
       "present": true,
+      "fileName": "provided",
+      "sha256": null,
+      "rowCount": 2,
       "warnings": [],
-      "errors": [],
-      "sha256": "a4292e8535dff9df8d0e7afe838892e1272ab56e3b2b46ecca1e1d0f96e4dad0",
-      "rowCount": 2
+      "errors": []
     }
   ]
 }

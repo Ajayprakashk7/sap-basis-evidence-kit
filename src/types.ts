@@ -24,6 +24,8 @@ export interface Meta {
   collectedAt?: string;
   collectedBy?: string;
   hostname?: string;
+  scope?: string;
+  zeroRowExports?: string[];
 }
 
 export interface Finding {
@@ -41,7 +43,8 @@ export interface Finding {
 }
 
 export interface Report {
-  schemaVersion: 1;
+  schemaVersion: 2;
+  comparisonId: string | null;
   tool: { name: string; version: string };
   generatedAt: string;
   referenceDate: string;
@@ -57,6 +60,7 @@ export interface Report {
 export interface ReportDiff {
   newFindings: Finding[];
   resolvedFindings: Finding[];
+  unassessedFindings: Finding[];
   changedFindings: Array<{ fingerprint: string; title: string; from: Severity; to: Severity }>;
 }
 

@@ -1,74 +1,78 @@
-import type { ExportInput, Report } from "./types.js";
+import { createHmac } from "node:crypto";
+import { SEVERITY_RANK, type ExportInput, type Finding, type Report, type ReportDiff } from "./types.js";
+import { SCHEMA_BY_ID } from "./schemas.js";
 
-/** Stable pseudonymisation for sharing evidence outside the customer.
- * SIDs, hostnames, usernames, client numbers, e-mails and IPs are replaced
- * with deterministic pseudonyms (same input value -> same pseudonym across
- * runs, assigned in sorted order), so diffs stay meaningful. */
-
+/** Legacy identifier helper, for local examination only. Not a privacy proof. */
 export interface PseudonymMap { [original: string]: string }
-
-const USER_FIELDS = ["user", "collectedBy"];
-const HOST_FIELDS = ["hostname", "host", "server"];
-const SID_FIELDS = ["system"];
-const CLIENT_FIELDS = ["client"];
-
 export function collectSensitiveValues(inputs: Map<string, ExportInput>, meta: Record<string, unknown>): PseudonymMap {
-  const buckets: Record<string, Set<string>> = { SID: new Set(), host: new Set(), user: new Set(), client: new Set() };
-  const add = (bucket: string, v: unknown) => {
-    if (typeof v === "string" && v.trim() && v.trim() !== "?") buckets[bucket].add(v.trim());
+  const fields = ["system", "hostname", "host", "server", "user", "collectedBy", "client", "recipient"];
+  const values = new Set<string>();
+  const collect = (row: Record<string, unknown>) => {
+    for (const f of fields) if (typeof row[f] === "string" && row[f].trim()) values.add(row[f].trim());
   };
-  for (const f of SID_FIELDS) add("SID", meta[f]);
-  for (const f of HOST_FIELDS) add("host", meta[f]);
-  for (const f of USER_FIELDS) add("user", meta[f]);
-  for (const f of CLIENT_FIELDS) add("client", meta[f]);
-  for (const input of inputs.values()) {
-    for (const row of input.rows) {
-      for (const f of USER_FIELDS) add("user", row[f]);
-      for (const f of HOST_FIELDS) add("host", row[f]);
-      for (const f of SID_FIELDS) add("SID", row[f]);
-      for (const f of CLIENT_FIELDS) add("client", row[f]);
-      if (row.recipient) add("user", row.recipient);
-    }
-  }
-  const map: PseudonymMap = {};
-  for (const [bucket, values] of Object.entries(buckets)) {
-    [...values].sort().forEach((v, i) => {
-      map[v] = bucket === "client" ? `client-${String(i + 1).padStart(3, "0")}` : `${bucket}-${i + 1}`;
-    });
-  }
-  return map;
+  collect(meta);
+  for (const input of inputs.values()) for (const row of input.rows) collect(row);
+  return Object.fromEntries([...values].sort().map((v, i) => [v, `identifier-${i + 1}`]));
 }
-
-const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
-const IP_RE = /\b(?:\d{1,3}\.){3}\d{1,3}\b/g;
-
+/** Legacy best-effort text substitution, never use as a sharing boundary. */
 export function anonymiseText(text: string, map: PseudonymMap): string {
-  let out = text;
-  // Longest first so a hostname containing a SID is replaced whole.
-  for (const [original, pseudo] of Object.entries(map).sort((a, b) => b[0].length - a[0].length)) {
-    const escaped = original.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-    out = out.replace(new RegExp(`(?<![A-Za-z0-9])${escaped}(?![A-Za-z0-9])`, "g"), pseudo);
-  }
-  return out.replace(EMAIL_RE, "user@example.invalid").replace(IP_RE, "0.0.0.0");
+  return Object.entries(map).sort((a, b) => b[0].length - a[0].length)
+    .reduce((out, [original, replacement]) => out.split(original).join(replacement), text);
 }
 
-export function anonymiseReport(report: Report, map: PseudonymMap): Report {
-  const clone = JSON.parse(JSON.stringify(report)) as Report;
-  clone.anonymised = true;
-  const walk = (value: unknown): unknown => {
-    if (typeof value === "string") return anonymiseText(value, map);
-    if (Array.isArray(value)) return value.map(walk);
-    if (value && typeof value === "object") {
-      for (const k of Object.keys(value as Record<string, unknown>)) {
-        (value as Record<string, unknown>)[k] = walk((value as Record<string, unknown>)[k]);
-      }
-    }
-    return value;
+const keyed = (key: Buffer, value: string) => createHmac("sha256", key).update(value).digest("hex");
+export function safeFinding(f: Finding): Finding {
+  const schema = SCHEMA_BY_ID.get(f.checkId)!;
+  return {
+    checkId: schema.id, title: schema.title, severity: f.severity,
+    summary: `${schema.title}: ${f.severity}; reported count ${f.count}. Private details withheld.`,
+    fingerprint: f.fingerprint, count: f.count, evidence: [],
+    rationale: "Result is based on the supplied normalized export. Raw identifiers and free text are withheld.",
+    fix: "Review the private evidence locally and verify in the named transaction.",
+    verifyTransaction: schema.transaction,
   };
-  // Fingerprints keep check identity but must not leak subjects (transport
-  // numbers are fine to keep; client numbers are not).
-  walk(clone.findings);
-  walk(clone.meta);
-  if (clone.diff) { walk(clone.diff.newFindings); walk(clone.diff.resolvedFindings); walk(clone.diff.changedFindings); }
-  return clone;
+}
+
+/** Safe-by-construction share representation. Raw input text, IDs, hashes,
+ * file names, free-text diagnostics and prior report details are excluded.
+ * A 32-byte private key enables stable opaque fingerprints across the same
+ * identified scope and policy. No key = not comparable. */
+export function anonymiseReport(report: Report, _legacyMap: PseudonymMap = {}, key?: Buffer): Report {
+  if (report.schemaVersion !== 2 || report.anonymised) throw new Error("Report is invalid or already pseudonymised.");
+  const validDate = (s: string) => typeof s === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(s) && Number.isFinite(Date.parse(s));
+  if (!validDate(report.generatedAt) || !validDate(report.referenceDate) ||
+      !["PASS", "WARN", "FAIL", "INCOMPLETE"].includes(report.verdict) ||
+      !report.findings.every((f) => SCHEMA_BY_ID.has(f.checkId) && Object.hasOwn(SEVERITY_RANK, f.severity) &&
+        Number.isSafeInteger(f.count) && f.count >= 0 && typeof f.fingerprint === "string") ||
+      !report.inputs.every((i) => SCHEMA_BY_ID.has(i.id) && typeof i.present === "boolean" &&
+        Number.isSafeInteger(i.rowCount) && i.rowCount >= 0 && Array.isArray(i.warnings) && Array.isArray(i.errors)))
+    throw new Error("Invalid report fields.");
+  if (key && key.length !== 32) throw new Error("Scope key must be exactly 32 bytes.");
+  if (report.diff) throw new Error("Compare shareable reports after pseudonymisation, not before.");
+  return {
+    schemaVersion: 2, tool: { name: "sap-basis-evidence-kit", version: "2.0.0" }, generatedAt: report.generatedAt, referenceDate: report.referenceDate,
+    comparisonId: key && report.comparisonId ? keyed(key, "scope:" + report.comparisonId) : null,
+    meta: ["production", "non-production"].includes(report.meta.environment ?? "") ? { environment: report.meta.environment } : {}, anonymised: true,
+    verdict: report.verdict,
+    counts: { critical: report.findings.filter(f => f.severity === "critical").length,
+      high: report.findings.filter(f => f.severity === "high").length, medium: report.findings.filter(f => f.severity === "medium").length,
+      low: report.findings.filter(f => f.severity === "low").length, ok: report.findings.filter(f => f.severity === "ok").length,
+      unknown: report.findings.filter(f => f.severity === "unknown").length },
+    findings: report.findings.map((f, idx) => safeFinding({
+      ...f, fingerprint: key && report.comparisonId ? `${f.checkId}:${keyed(key, "event:" + report.comparisonId + ":" + f.fingerprint)}` : `${f.checkId}:redacted:${idx}`,
+    })),
+    inputs: report.inputs.map((i) => ({
+      id: i.id, present: i.present, fileName: i.present ? "provided" : null, sha256: null, rowCount: i.rowCount,
+      warnings: i.warnings.length ? ["Warnings present; private details withheld."] : [],
+      errors: i.errors.length ? ["Validation problems present; private details withheld."] : [],
+    })),
+  };
+}
+export function safeDiff(diff: ReportDiff): ReportDiff {
+  return {
+    newFindings: diff.newFindings.map(safeFinding),
+    resolvedFindings: diff.resolvedFindings.map(safeFinding),
+    unassessedFindings: diff.unassessedFindings.map(safeFinding),
+    changedFindings: diff.changedFindings.map((f) => ({ ...f })),
+  };
 }

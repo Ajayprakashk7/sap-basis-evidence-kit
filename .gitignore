@@ -3,3 +3,6 @@ dist/
 *.tgz
 evidence-report.*
 !examples/sample-report.*
+reports/
+release/
+*.key

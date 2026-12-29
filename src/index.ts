@@ -5,7 +5,7 @@ export { loadExports, type LoadedExports } from "./loader.js";
 export { runChecks, CHECKS } from "./checks.js";
 export { buildReport, renderMarkdown, renderHtml, VERSION } from "./report.js";
 export { anonymiseReport, anonymiseText, collectSensitiveValues, type PseudonymMap } from "./anonymise.js";
-export { diffReports } from "./diff.js";
+export { diffReports, validateReport } from "./diff.js";
 export { mergeConfig } from "./config.js";
 export {
   DEFAULT_CONFIG, SEVERITY_RANK,

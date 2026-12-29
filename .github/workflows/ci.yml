@@ -1,16 +1,38 @@
 name: CI
 on: [push, pull_request]
+permissions:
+  contents: read
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     strategy:
+      fail-fast: false
       matrix:
+        os: [ubuntu-latest, macos-latest]
         node: [20, 22, 24]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
         with:
           node-version: ${{ matrix.node }}
-      - run: npm install --ignore-scripts
+      - name: Install and verify Linux ACL metadata tools (for actual privacy regression)
+        if: runner.os == 'Linux'
+        run: |
+          if [ ! -x /usr/bin/getfacl ] || [ ! -x /usr/bin/setfacl ]; then
+            sudo apt-get update && sudo apt-get install -y acl
+          fi
+          test -x /usr/bin/getfacl && test -x /usr/bin/setfacl
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
-      - run: npm pack --dry-run
+      - name: Verify installed local tarball
+        run: |
+          target=$(mktemp -d)
+          trap 'rm -rf "$target"' EXIT
+          npm pack --ignore-scripts --pack-destination "$target"
+          npm install --prefix "$target/install" --offline --ignore-scripts --no-audit --no-fund --package-lock=false "$target/"*.tgz
+          "$target/install/node_modules/.bin/sap-evidence" --version
+          "$target/install/node_modules/.bin/sap-evidence" check examples/sample-exports --out "$target/out" --fail-on never
+          test -s "$target/out/evidence-report.json"
