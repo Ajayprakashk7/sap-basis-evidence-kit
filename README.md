@@ -1,8 +1,9 @@
 # sap-basis-evidence-kit
 
-![Actual privacy-reduced report from synthetic sample exports](assets/readme-banner.png)
+![sap-basis-evidence-kit](assets/readme-banner.png)
 
-*Actual HTML report generated from the included synthetic example, not a live SAP system.*
+[![CI](https://github.com/Ajayprakashk7/sap-basis-evidence-kit/actions/workflows/ci.yml/badge.svg)](https://github.com/Ajayprakashk7/sap-basis-evidence-kit/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Offline SAP BASIS health-check evidence reports from standard exports.**
 No RFC, no GUI scripting, no MCP server, no Solution Manager / Cloud ALM access required.
@@ -32,30 +33,43 @@ report** (Markdown + self-contained HTML + JSON) in seconds:
 - Exit codes for scheduled runs and CI
 - Zero runtime dependencies, Node ≥ 20, MIT
 
-## Quick start
+## Quick start (<60 seconds)
+
+Not yet published to npm (no `npx sap-basis-evidence-kit` yet) — clone and
+run (Node ≥ 20, zero runtime dependencies). Try the included sample
+(anonymised, deliberately unhealthy):
 
 ```bash
-npx sap-basis-evidence-kit init ./exports        # template CSVs + meta.json
+git clone https://github.com/Ajayprakashk7/sap-basis-evidence-kit.git
+cd sap-basis-evidence-kit
+npm install && npm run build
+npm run example
+```
+
+Sample output (excerpt of the generated
+[examples/sample-report.md](examples/sample-report.md)):
+
+```text
+Verdict: FAIL · Critical 2 · High 6 · Medium 5 · Low 0 · OK 6 · Unknown 0
+🔴 critical  Background jobs     3 cancelled job(s), 1 business-critical  (SM37)
+🔴 critical  Transport imports   DEVK900123 imported with return code 8   (STMS)
+🟠 high      Certificates        SSL Server Standard expires in 12 days  (STRUST)
+```
+
+Your own exports (from the clone; `sap-evidence` is the future npm binary name):
+
+```bash
+node dist/cli.js init ./exports        # template CSVs + meta.json
 # fill the CSVs from the transactions below (or paste values)
-npx sap-basis-evidence-kit check ./exports --anonymise
+node dist/cli.js check ./exports --anonymise
 # -> evidence-report.md / .html / .json ; exit 2 if critical/high present
 ```
-
-Try the included sample (anonymised, deliberately unhealthy):
-
-```bash
-git clone https://github.com/Ajayprakashk7/sap-basis-evidence-kit
-cd sap-basis-evidence-kit && npm install && npm run example
-# Verdict: FAIL (critical 2, high 6, medium 5, low 0, ok 6, unknown 0)
-```
-
-See the generated [examples/sample-report.md](examples/sample-report.md).
 
 ## Collecting the exports
 
 One file per check in a single folder, CSV (comma/semicolon/tab, quoted fields
 all handled) or JSON (array of row objects). Column names are matched
-case-insensitively with aliases; run `sap-evidence schemas` for the exact
+case-insensitively with aliases; run `node dist/cli.js schemas` for the exact
 schema, or see the table below. SAP date formats `DD.MM.YYYY`, `YYYYMMDD`,
 `YYYY-MM-DD` and times `HH:MM:SS`/`HHMMSS` are all accepted.
 
@@ -120,7 +134,7 @@ rejected with the exact path so a typo never silently disables a check:
 ## Daily use: diff + exit codes
 
 ```bash
-sap-evidence check ./exports --previous ./yesterday/evidence-report.json --anonymise
+node dist/cli.js check ./exports --previous  # `sap-evidence` once published ./yesterday/evidence-report.json --anonymise
 echo $?   # 0 pass · 1 medium/low/unknown · 2 at/above --fail-on (default high)
 ```
 
@@ -154,7 +168,7 @@ finding. No system access, no credentials, no client data.
 ## Contributing
 
 A new check is a small module plus a fixture — see [CONTRIBUTING.md](CONTRIBUTING.md).
-Good first issues are labelled in the tracker.
+Start with a [good first issue](https://github.com/Ajayprakashk7/sap-basis-evidence-kit/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22).
 
 ## Licence
 
